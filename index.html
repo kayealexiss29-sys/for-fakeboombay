@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cute Cat Doodle Messages</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-color: #ffeef7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .chat-container {
+    width: 400px;
+    background-color: #fff0f7;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    padding: 20px;
+    text-align: center;
+  }
+  .photo img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 3px solid #ffb6c1;
+    margin-bottom: 15px;
+    object-fit: cover;
+  }
+  .message {
+    background-color: #ffcce0;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 1.2em;
+    color: #7b1f2d;
+    margin-bottom: 15px;
+  }
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .buttons button {
+    background-color: #ff99bb;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+    transition: 0.2s;
+  }
+  .buttons button:hover {
+    background-color: #ff6699;
+  }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="photo" id="photoArea">
+    <img src="IMAGE1_URL" alt="cat doodle 1" id="photo">
+  </div>
+  <div class="message" id="messageArea">hi bebiiii</div>
+  <div class="buttons" id="buttonsArea">
+    <button onclick="nextMessage()">Next</button>
+  </div>
+</div>
+
+<script>
+const messages = [
+  { img: 'IMAGE1_URL', text: 'hi bebiiii' },                 // 1 - doe-eyed, cute
+  { img: 'IMAGE2_URL', text: "hope u're doing good diyan" }, // 2 - smiling widely
+  { img: 'IMAGE3_URL', text: 'virtual hug muna!' },          // 3 - gesturing hug
+  { img: 'IMAGE4_URL', text: 'i miss you' },                // 4 - cute sad
+  { img: 'IMAGE5_URL', text: "can't wait makauwi!" },       // 5 - excited
+  { img: 'IMAGE6_URL', text: 'hope u miss me too' },        // 6 - sad cute
+  { img: 'IMAGE7_URL', text: 'iloveyouuuusomuch!' },       // 7 - cute with heart
+  { img: 'IMAGE8_URL', text: 'good night bebiii' },         // 8 - genuine smile
+  { img: 'IMAGE9_URL', text: 'mwahhhh', button: 'Mwahhh!' },// 9 - gesture kiss
+  { img: 'IMAGE10_URL', text: 'ihhhh' },                    // 10 - shy, kinikilig
+  { img: 'IMAGE11_URL', text: 'hope you liked this' },      // 11 - cute smile
+  { img: 'IMAGE12_URL', text: 'iloveyouuusomuch mwahhh!', buttons: ['iloveyouuutoosomuch','iloveyouuu'] } // 12 - gesture kiss + buttons
+];
+
+const loveResponses = {
+  'iloveyouuutoosomuch': { img: 'MALE_CAT_URL', text: 'hihi, iloveyoumore' },
+  'iloveyouuu': { img: 'SAD_CAT_URL', text: 'sob sob 😢', backButton: true }
+};
+
+let currentIndex = 0;
+
+function nextMessage(option) {
+  const photo = document.getElementById('photo');
+  const message = document.getElementById('messageArea');
+  const buttonsArea = document.getElementById('buttonsArea');
+
+  if(option) {
+    const response = loveResponses[option];
+    photo.src = response.img;
+    message.textContent = response.text;
+    buttonsArea.innerHTML = '';
+    if(response.backButton) {
+      const backBtn = document.createElement('button');
+      backBtn.textContent = 'Back';
+      backBtn.onclick = () => {
+        currentIndex = messages.length - 1;
+        showMessage();
+      };
+      buttonsArea.appendChild(backBtn);
+    }
+    return;
+  }
+
+  currentIndex++;
+  if(currentIndex >= messages.length) return;
+
+  showMessage();
+}
+
+function showMessage() {
+  const photo = document.getElementById('photo');
+  const message = document.getElementById('messageArea');
+  const buttonsArea = document.getElementById('buttonsArea');
+
+  const current = messages[currentIndex];
+  photo.src = current.img;
+  message.textContent = current.text;
+
+  buttonsArea.innerHTML = '';
+
+  if(current.button) {
+    const btn = document.createElement('button');
+    btn.textContent = current.button;
+    btn.onclick = () => nextMessage('iloveyouuutoosomuch'); 
+    buttonsArea.appendChild(btn);
+  } else if(current.buttons) {
+    current.buttons.forEach(btnText => {
+      const btn = document.createElement('button');
+      btn.textContent = btnText;
+      btn.onclick = () => nextMessage(btnText);
+      buttonsArea.appendChild(btn);
+    });
+  } else {
+    const nextBtn = document.createElement('button');
+    nextBtn.textContent = 'Next';
+    nextBtn.onclick = nextMessage;
+    buttonsArea.appendChild(nextBtn);
+  }
+}
+
+// initialize
+showMessage();
+</script>
+
+</body>
+</html>
